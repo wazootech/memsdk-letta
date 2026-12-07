@@ -34,7 +34,7 @@ import type {
   SupermemoryInterface,
   Uploadable,
   UploadableFileLike,
-} from "memsdk"
+} from "@wazootech/memsdk"
 import { AgentCache } from "./agent-cache.js"
 
 export interface LettaMemoryClientOptions {
@@ -75,6 +75,8 @@ function paginate<T>(items: Array<T>, page = 1, limit = 10) {
       limit,
       totalItems: items.length,
       totalPages: Math.ceil(items.length / limit),
+      hasMore: page * limit < items.length,
+      nextCursor: null,
     },
   }
 }
@@ -285,7 +287,7 @@ export class LettaMemoryClient {
       summary: null,
       metadata: {},
       url: null,
-      system: { ...timestamps(passage), status: "done" },
+      system: { ...timestamps(passage), status: "done", dreamingStatus: "done" },
     }
   }
 
@@ -340,7 +342,11 @@ class LettaDocumentsAdapter {
         summary: null,
         content: passage.text,
         metadata: {},
-        system: { ...timestamps(passage), status: "done" as const },
+        system: {
+          ...timestamps(passage),
+          status: "done" as const,
+          dreamingStatus: "done" as const,
+        },
         ...(includes(include, "chunks")
           ? { chunks: [this.client.toChunk(passage)] }
           : {}),

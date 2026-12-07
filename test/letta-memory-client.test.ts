@@ -190,6 +190,8 @@ describe("LettaMemoryClient", () => {
         currentPage: 2,
         limit: 2,
         totalItems: 3,
+        hasMore: false,
+        nextCursor: null,
         totalPages: 2,
       })
     })
