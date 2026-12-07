@@ -38,9 +38,10 @@ For reproducible installs, pin to a tag or commit:
 npm install github:wazootech/memsdk-letta#<tag-or-commit>
 ```
 
-The adapter depends on `memsdk` via GitHub as well. During installation, both packages
-build from source via `prepare` and expose compiled ESM entrypoints and TypeScript
-declarations from `dist`.
+The adapter depends on
+[`@wazootech/memsdk`](https://www.npmjs.com/package/@wazootech/memsdk) from npm. When
+installed from GitHub it builds from source via `prepare` and exposes a compiled ESM
+entrypoint and TypeScript declarations from `dist`.
 
 ### Runtime support
 

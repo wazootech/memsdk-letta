@@ -1,4 +1,4 @@
-import type { SupermemoryInterface } from "memsdk"
+import type { SupermemoryInterface } from "@wazootech/memsdk"
 import { createSupermemory } from "../src/index.ts"
 import type { LettaMemoryClient } from "../src/index.ts"
 
