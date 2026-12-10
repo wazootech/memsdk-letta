@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { createSupermemory, LettaMemoryClient } from "../src/index.ts"
+import { createSupermemory, LettaMemoryClient } from "@"
 
 describe("memsdk-letta exports", () => {
   it("exposes LettaMemoryClient class", () => {

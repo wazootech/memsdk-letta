@@ -1,6 +1,6 @@
 import type { SupermemoryInterface } from "@wazootech/memsdk"
-import { createSupermemory } from "../src/index.ts"
-import type { LettaMemoryClient } from "../src/index.ts"
+import { createSupermemory } from "@"
+import type { LettaMemoryClient } from "@"
 
 type Assert<T extends true> = T
 type Extends<A, B> = [A] extends [B] ? true : false

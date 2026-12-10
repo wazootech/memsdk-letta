@@ -8,6 +8,9 @@
     "moduleResolution": "NodeNext",
     "noUncheckedIndexedAccess": true,
     "outDir": "dist",
+    "paths": {
+      "@": ["./src/index.ts"]
+    },
     "rootDir": "src",
     "strict": true,
     "target": "ES2022",
