@@ -1,59 +1,16 @@
-import { beforeEach, describe, expect, it, vi } from "vitest"
-import { LettaMemoryClient } from "../src/index.ts"
-
-const mockAgentCreate = vi.fn()
-const mockPassageCreate = vi.fn()
-const mockPassageList = vi.fn()
-const mockPassageDelete = vi.fn()
-const mockPassageSearch = vi.fn()
-const mockBlockList = vi.fn()
-const mockFolderCreate = vi.fn()
-const mockFileUpload = vi.fn()
-
-vi.mock("@letta-ai/letta-client", () => ({
-  default: vi.fn().mockImplementation(() => ({
-    agents: {
-      create: mockAgentCreate,
-      passages: {
-        create: mockPassageCreate,
-        list: mockPassageList,
-        delete: mockPassageDelete,
-        search: mockPassageSearch,
-      },
-      blocks: {
-        list: mockBlockList,
-      },
-    },
-    folders: {
-      create: mockFolderCreate,
-      files: {
-        upload: mockFileUpload,
-      },
-    },
-  })),
-}))
-
-function mockPassage(id: string, text: string, tags?: string[]) {
-  return { id, text, tags: tags ?? [], created_at: "2026-10-08T16:00:00.000Z" }
-}
-
-function mockBlock(id: string, label: string, value: string) {
-  return { id, label, value, limit: 1000 }
-}
-
-function makeClient() {
-  return new LettaMemoryClient({
-    baseUrl: "http://letta.local:8283",
-    apiKey: "sk-test",
-  })
-}
-
-beforeEach(() => {
-  vi.clearAllMocks()
-  mockAgentCreate.mockResolvedValue({ id: "agent_1", name: "default" })
-  mockFolderCreate.mockResolvedValue({ id: "folder_1", name: "memsdk-uploads" })
-  mockPassageDelete.mockResolvedValue(undefined)
-})
+import { describe, expect, it } from "vitest"
+import {
+  makeClient,
+  mockAgentCreate,
+  mockBlock,
+  mockBlockList,
+  mockFileUpload,
+  mockPassage,
+  mockPassageCreate,
+  mockPassageDelete,
+  mockPassageList,
+  mockPassageSearch,
+} from "./letta-client-mock.ts"
 
 describe("LettaMemoryClient", () => {
   describe("add", () => {
