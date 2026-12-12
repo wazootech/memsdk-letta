@@ -11,26 +11,28 @@ const mockFolderCreate = vi.fn()
 export const mockFileUpload = vi.fn()
 
 vi.mock("@letta-ai/letta-client", () => ({
-  default: vi.fn().mockImplementation(() => ({
-    agents: {
-      create: mockAgentCreate,
-      passages: {
-        create: mockPassageCreate,
-        list: mockPassageList,
-        delete: mockPassageDelete,
-        search: mockPassageSearch,
+  default: vi.fn().mockImplementation(function () {
+    return {
+      agents: {
+        create: mockAgentCreate,
+        passages: {
+          create: mockPassageCreate,
+          list: mockPassageList,
+          delete: mockPassageDelete,
+          search: mockPassageSearch,
+        },
+        blocks: {
+          list: mockBlockList,
+        },
       },
-      blocks: {
-        list: mockBlockList,
+      folders: {
+        create: mockFolderCreate,
+        files: {
+          upload: mockFileUpload,
+        },
       },
-    },
-    folders: {
-      create: mockFolderCreate,
-      files: {
-        upload: mockFileUpload,
-      },
-    },
-  })),
+    }
+  }),
 }))
 
 export function mockPassage(id: string, text: string, tags?: string[]) {
