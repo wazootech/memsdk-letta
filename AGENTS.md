@@ -20,8 +20,8 @@ this repo's specifics:
 
 - CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run format:check`, `npm run lint`,
   and `npm run typecheck`; installs are lockfile-frozen and `.node-version` pins Node.
-- Before pushing, run `npx prettier --check .`, `npx eslint . --max-warnings 0`,
+- Before pushing, run `npx prettier --check .`, `npm run lint` (Oxlint),
   `npm run typecheck`, and `npm test`.
-- `no-explicit-any` is an ESLint error. `secret-scan.yml` runs gitleaks, third-party
+- `no-explicit-any` is an Oxlint error. `secret-scan.yml` runs gitleaks, third-party
   actions are pinned to commit SHAs, and `code-health.yml` only warns (file length,
   TODOs without an issue link). `.github/CODEOWNERS` routes review.

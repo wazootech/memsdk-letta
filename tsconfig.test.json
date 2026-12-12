@@ -3,6 +3,7 @@
   "compilerOptions": {
     "allowImportingTsExtensions": true,
     "noEmit": true,
+    "skipLibCheck": true,
     "rootDir": "."
   },
   "include": ["src/**/*.ts", "test/**/*.ts", "test/**/*.d.ts"]
