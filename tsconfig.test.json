@@ -2,6 +2,8 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "allowImportingTsExtensions": true,
+    "declaration": false,
+    "declarationMap": false,
     "noEmit": true,
     "skipLibCheck": true,
     "rootDir": "."
